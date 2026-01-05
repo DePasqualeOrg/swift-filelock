@@ -1,4 +1,4 @@
-# swift-filelock
+# Swift FileLock
 
 A Swift port of Python's [filelock](https://github.com/tox-dev/filelock) library, providing file-based locking using `flock(2)`.
 
@@ -11,7 +11,7 @@ A Swift port of Python's [filelock](https://github.com/tox-dev/filelock) library
 - Configurable retry behavior, timeouts, and blocking mode
 - Cross-platform: macOS, iOS, and Linux
 
-## Why use this library?
+## Motivation
 
 A naive `flock(2)` implementation has a subtle but critical bug: `flock()` locks are per **file descriptor**, not per file. If multiple parts of your code each create their own lock instance for the same path, they each open their own file descriptor, and each can acquire the "lock" simultaneously—completely defeating the purpose.
 
@@ -44,7 +44,7 @@ Add to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/DePasqualeOrg/swift-filelock", from: "1.0.0"),
+    .package(url: "https://github.com/DePasqualeOrg/swift-filelock", from: "0.1.0"),
 ]
 ```
 
@@ -108,7 +108,3 @@ try await lock.withLock {
     }
 }
 ```
-
-## License
-
-MIT
