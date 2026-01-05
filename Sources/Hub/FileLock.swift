@@ -9,7 +9,7 @@ import Foundation
 ///
 /// ```swift
 /// let lock = FileLock(path: blobPath)
-/// try lock.withLock {
+/// try await lock.withLock {
 ///     // Exclusive access to the resource
 ///     try data.write(to: blobPath)
 /// }
@@ -97,7 +97,7 @@ public struct FileLock: Sendable {
     private func acquireLock() throws -> FileHandle {
         let handle = try prepareLockFile()
 
-        for attempt in 0 ... maxRetries {
+        for attempt in 0...maxRetries {
             if tryLock(handle) { return handle }
             if attempt < maxRetries {
                 Thread.sleep(forTimeInterval: retryDelay)
@@ -111,7 +111,7 @@ public struct FileLock: Sendable {
     private func acquireLockAsync() async throws -> FileHandle {
         let handle = try prepareLockFile()
 
-        for attempt in 0 ... maxRetries {
+        for attempt in 0...maxRetries {
             if tryLock(handle) { return handle }
             if attempt < maxRetries {
                 try await Task.sleep(for: .seconds(retryDelay))
